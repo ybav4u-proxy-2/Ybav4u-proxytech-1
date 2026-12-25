@@ -189,7 +189,7 @@ function speak(){
  const u=new SpeechSynthesisUtterance(letters[current][0]);u.lang="ta-IN";speechSynthesis.speak(u);
 }
 function showTab(id,btn){
- ["learn","write","read"].forEach(x=>document.getElementById(x).hidden=x!==id);
+ document.querySelectorAll("section").forEach(section=>section.hidden=section.id!==id);
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
  if(id==="write")setTimeout(resizeCanvas,80);
