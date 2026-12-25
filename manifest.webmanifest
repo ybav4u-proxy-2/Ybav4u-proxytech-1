@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Tamil Learning School",
+  "short_name": "Tamil School",
+  "description": "తెలుగు ద్వారా తమిళం నేర్చుకునే పాఠశాల",
+  "lang": "te",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#172554",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
