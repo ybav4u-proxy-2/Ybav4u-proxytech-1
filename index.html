@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172554">
+<meta name="description" content="తెలుగు ద్వారా తమిళ అక్షరాలు, పదాలు, వాక్యాలు నేర్చుకోండి.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 <title>Tamil Learning School</title>
 <style>
 *{box-sizing:border-box}
@@ -13,6 +20,10 @@ header h1{margin:0;font-size:27px}
 header p{line-height:1.6;color:#dbeafe;margin-bottom:0}
 main{padding:18px;max-width:650px;margin:auto}
 nav{display:flex;gap:8px;margin-bottom:18px}
+.install-strip{max-width:614px;margin:14px auto 0;padding:12px 14px;background:#dbeafe;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.install-strip p{margin:4px 0 0;font-size:13px;color:#475569;line-height:1.4}
+.install-strip button{white-space:nowrap;font-size:14px;padding:11px 14px}
+@media(max-width:420px){.install-strip{margin:12px 12px 0}.install-strip strong{font-size:14px}.install-strip p{font-size:12px}}
 button{border:0;border-radius:13px;padding:13px;background:#e2e8f0;color:#172554;font-size:16px;font-weight:bold;cursor:pointer}
 nav button{flex:1}
 button.active,.primary{background:#2563eb;color:white}
@@ -56,6 +67,7 @@ nav button{min-width:calc(25% - 8px);font-size:14px;padding:11px 7px}
 <h1>தமிழ் கற்றல் பள்ளி</h1>
 <p>Tamil Learning School · తెలుగు ద్వారా తమిళం నేర్చుకుందాం</p>
 </header>
+<div class="install-strip"><div><strong>📱 Tamil Learning School App</strong><p id="installHelp">మీ ఫోన్‌లో యాప్‌లా ఇన్‌స్టాల్ చేసుకోండి.</p></div><button id="installButton" class="primary" type="button">Install App</button></div>
 <main>
 <nav>
 <button class="active" onclick="showTab('learn',this)">Learn</button>
@@ -350,6 +362,33 @@ function checkAnswer(i,btn){
 }
 buildAlphabet();
 showWordStep(0,document.querySelector('#wordStepTabs button'));newQuestion();
+
+let deferredInstallPrompt=null;
+const installButton=document.getElementById("installButton");
+const installHelp=document.getElementById("installHelp");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ installButton.textContent="Install App";
+ installHelp.textContent="మీ ఫోన్‌లో యాప్‌ను ఇన్‌స్టాల్ చేసుకోవచ్చు.";
+});
+window.addEventListener("appinstalled",()=>{
+ deferredInstallPrompt=null;installButton.textContent="Installed";
+ installButton.disabled=true;installHelp.textContent="యాప్ విజయవంతంగా ఇన్‌స్టాల్ అయింది.";
+});
+installButton.addEventListener("click",async()=>{
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  if(choice.outcome==="accepted")installHelp.textContent="ఇన్‌స్టాలేషన్ ప్రారంభమైంది.";
+  deferredInstallPrompt=null;
+ }else{
+  installHelp.textContent="Chrome ⋮ తెరిచి 'Add to Home screen' లేదా 'Install app' ఎంచుకోండి.";
+ }
+});
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Offline setup unavailable:",err)));
+}
+
 </script>
 </body>
 </html>
