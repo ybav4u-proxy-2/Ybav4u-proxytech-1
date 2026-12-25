@@ -40,6 +40,15 @@ nav{flex-wrap:wrap}
 nav button{min-width:calc(25% - 8px);font-size:14px;padding:11px 7px}
 
 [hidden]{display:none!important}
+
+.step-tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.step-tabs button{flex:1;min-width:75px}
+.step-tabs button.active{background:#2563eb;color:white}
+.word-step-card{border:1px solid #bfdbfe;background:#f8fbff;border-radius:14px;padding:13px;margin:10px 0}
+.word-step-card .tamil-word{font-family:"Noto Sans Tamil",serif;font-size:30px;font-weight:bold;color:#172554}
+.word-step-card p{margin:5px 0;line-height:1.65}
+.word-step-card button{margin-top:8px;background:#dbeafe}
+
 </style>
 </head>
 <body>
@@ -75,6 +84,18 @@ nav button{min-width:calc(25% - 8px);font-size:14px;padding:11px 7px}
 <h2>తమిళ అక్షరమాల · అచ్చులు మరియు హల్లులు</h2>
 <p class="hint">మొదటి 12 అచ్చులు, తరువాత 18 హల్లులు</p>
 <div class="grid" id="alphabet"></div>
+</div>
+
+<div class="panel" id="wordStepsPanel">
+<h2>అక్షరాల నుంచి చిన్న పదాలు · படிப்படியாக சொற்கள்</h2>
+<p class="info">ముందు నేర్చుకున్న అక్షరాలతో మొదలుపెట్టి, ప్రతి దశలో అవసరమైన కొత్త అక్షర కలయికను నేర్చుకుంటూ చిన్న పదాలు చదవండి.</p>
+<div class="step-tabs" id="wordStepTabs">
+<button class="active" onclick="showWordStep(0,this)">దశ 1</button>
+<button onclick="showWordStep(1,this)">దశ 2</button>
+<button onclick="showWordStep(2,this)">దశ 3</button>
+</div>
+<p class="hint" id="wordStepHint">మొదటి చిన్న పదాలు — రెండు అక్షరాల శబ్ద కలయికలు.</p>
+<div id="wordStepList"></div>
 </div>
 </section>
 
@@ -160,6 +181,33 @@ function renderWords(){
 function renderTalk(){
  const picks=[0,1,2,3,4,5,6,7,8,9,10,11];
  document.getElementById("talkList").innerHTML=picks.map(i=>makeEntry(sentences[i],"talk")).join("");
+}
+
+
+const beginnerWordSteps=[
+ {hint:"దశ 1: చిన్నగా పలకగలిగే రెండు అక్షరాల పదాలు. పదంలోని உயிர்மெய் (అచ్చు+హల్లు) కలయికను కూడా గమనించండి.",items:[
+  ["இது","ఇదు","ఇది","இ + து","து = த் + உ"],
+  ["அது","అదు","అది","அ + து","து = த் + உ"],
+  ["அடி","అడి","అడుగు / కొట్టు","அ + டி","டி = ட் + இ"]
+ ]},
+ {hint:"దశ 2: ఇప్పుడు ம, ப వంటి హల్లులకు అచ్చులు కలిపి చదవండి.",items:[
+  ["அம்மா","అమ్మా","అమ్మ","அம் + மா","ம் = ம்; மா = ம் + ஆ"],
+  ["அப்பா","అప్పా","నాన్న","அப் + பா","ப் = ப்; பா = ப் + ஆ"],
+  ["பல்","పల్","పంటి","ப + ல்","ப = ப் + அ; ல் = ல்"]
+ ]},
+ {hint:"దశ 3: రెండు భాగాలుగా ఉన్న చిన్న పదాలు. ప్రతి భాగాన్ని విడిగా చదివి కలపండి.",items:[
+  ["மரம்","మరం","చెట్టు","ம + ரம்","ரம் = ர் + அ + ம்"],
+  ["படம்","పడమ్","చిత్రం","ப + டம்","டம் = ட் + அ + ம்"],
+  ["குடம்","కుడమ్","కుండ","கு + டம்","கு = க் + உ; டம் = ட் + அ + ம்"]
+ ]}
+];
+function showWordStep(index,button){
+ document.querySelectorAll("#wordStepTabs button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ document.getElementById("wordStepHint").textContent=beginnerWordSteps[index].hint;
+ document.getElementById("wordStepList").innerHTML=beginnerWordSteps[index].items.map(w=>
+ '<div class="word-step-card"><div class="tamil-word">'+w[0]+'</div><p><b>తెలుగు ఉచ్చారణ:</b> '+w[1]+'</p><p><b>అర్థం:</b> '+w[2]+'</p><p><b>పద విభజన:</b> '+w[3]+'</p><p><b>అక్షర కలయిక:</b> '+w[4]+'</p><button onclick="speakTamil(this.dataset.tamil)" data-tamil="'+w[0]+'">🔊 వినండి</button></div>'
+ ).join("");
 }
 
 const canvas=document.getElementById("pad");
@@ -300,7 +348,8 @@ function checkAnswer(i,btn){
  else{document.getElementById("result").textContent="తప్పు. సరైన సమాధానం: "+letters[correctAnswer][1];btn.style.background="#fecaca"}
  document.getElementById("score").textContent="Score: "+score;
 }
-buildAlphabet();newQuestion();
+buildAlphabet();
+showWordStep(0,document.querySelector('#wordStepTabs button'));newQuestion();
 </script>
 </body>
 </html>
