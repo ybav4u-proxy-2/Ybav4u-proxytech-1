@@ -78,7 +78,7 @@ nav button{min-width:calc(25% - 8px);font-size:14px;padding:11px 7px}
 <nav>
 <button class="active" onclick="showTab('learn',this)">Learn</button>
 <button onclick="showTab('write',this)">Write</button>
-<button onclick="showTab('read',this)">Read</button>
+<button onclick="showTab('read',this)">Quiz</button>
 <button onclick="showTab('sentences',this)">Sentences</button>
 <button onclick="showTab('words',this)">Words</button>
 <button onclick="showTab('grammar',this)">Grammar</button>
@@ -136,10 +136,10 @@ nav button{min-width:calc(25% - 8px);font-size:14px;padding:11px 7px}
 
 <section id="read" hidden>
 <div class="panel">
-<h2>Reading Test · చదివి గుర్తించండి</h2>
-<p>పై ఉన్న తమిళ అక్షరానికి సరైన తెలుగు ఉచ్చారణను ఎంచుకోండి. అచ్చులు, హల్లులు రెండూ వస్తాయి.</p>
+<h2>Quiz · అక్షరాల గుర్తింపు పరీక్ష</h2>
+<p>పై ఉన్న తమిళ అక్షరానికి సరైన తెలుగు ఉచ్చారణను క్రింది నాలుగు ఆప్షన్లలో ఎంచుకోండి. ప్రతి ప్రశ్నకు ఒకే సరైన సమాధానం ఉంటుంది.</p>
 <div class="big" id="question">அ</div>
-<div class="grid" id="answers"></div>
+<div class="grid" id="answers" aria-label="క్విజ్ సమాధానాల ఆప్షన్లు"></div>
 <p id="result" class="info">సరైన సమాధానాన్ని ఎంచుకోండి.</p>
 <div class="score" id="score">Score: 0</div>
 <div class="actions"><button class="primary" onclick="newQuestion()">Next Question →</button></div>
