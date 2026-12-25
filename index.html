@@ -47,8 +47,8 @@ h2{font-size:21px}
 
 <section id="learn">
 <div class="panel">
-<h2>Lesson 1 · తమిళ అచ్చులు</h2>
-<p>தமிழ் உயிரெழுத்துகள் — 12 అచ్చులు</p>
+<h2>Lesson 1 · తమిళ ప్రాథమిక అక్షరాలు</h2>
+<p>தமிழ் எழுத்துகள் — 12 అచ్చులు + 18 హల్లులు</p>
 <div class="big" id="symbol">அ</div>
 <h2 id="letterName" style="text-align:center">அ — అ</h2>
 <p class="info" id="pronunciation">తెలుగు ఉచ్చారణ: అ</p>
@@ -59,7 +59,8 @@ h2{font-size:21px}
 </div>
 </div>
 <div class="panel">
-<h2>తమిళ అచ్చుల వర్ణమాల</h2>
+<h2>తమిళ అక్షరమాల · అచ్చులు మరియు హల్లులు</h2>
+<p class="hint">మొదటి 12 అచ్చులు, తరువాత 18 హల్లులు</p>
 <div class="grid" id="alphabet"></div>
 </div>
 </section>
@@ -84,7 +85,7 @@ h2{font-size:21px}
 <section id="read" hidden>
 <div class="panel">
 <h2>Reading Test · చదివి గుర్తించండి</h2>
-<p>పై ఉన్న తమిళ అక్షరానికి సరైన తెలుగు అక్షరాన్ని ఎంచుకోండి.</p>
+<p>పై ఉన్న తమిళ అక్షరానికి సరైన తెలుగు ఉచ్చారణను ఎంచుకోండి. అచ్చులు, హల్లులు రెండూ వస్తాయి.</p>
 <div class="big" id="question">அ</div>
 <div class="grid" id="answers"></div>
 <p id="result" class="info">సరైన సమాధానాన్ని ఎంచుకోండి.</p>
@@ -98,7 +99,10 @@ h2{font-size:21px}
 const letters=[
 ["அ","అ"],["ஆ","ఆ"],["இ","ఇ"],["ஈ","ఈ"],
 ["உ","ఉ"],["ஊ","ఊ"],["எ","ఎ"],["ஏ","ఏ"],
-["ஐ","ఐ"],["ஒ","ఒ"],["ஓ","ఓ"],["ஔ","ఔ"]
+["ஐ","ఐ"],["ஒ","ఒ"],["ஓ","ఓ"],["ஔ","ఔ"],
+["க்","క్"],["ங்","ఙ్"],["ச்","చ్"],["ஞ்","ఞ్"],["ட்","ట్"],["ண்","ణ్"],
+["த்","త్"],["ந்","న్"],["ப்","ప్"],["ம்","మ్"],["ய்","య్"],["ர்","ర్"],
+["ல்","ల్"],["வ்","వ్"],["ழ்","ழ్ (ప్రత్యేక తమిళ ధ్వని)"],["ள்","ళ్"],["ற்","ఱ్"],["ன்","న్"]
 ];
 let current=0, score=0, answered=false, correctAnswer=0;
 const canvas=document.getElementById("pad");
@@ -119,8 +123,8 @@ function buildAlphabet(){
  showLetter();
 }
 function selectLetter(i){current=i;showLetter();clearPad()}
-function next(){current=(current+1)%12;showLetter()}
-function previous(){current=(current+11)%12;showLetter()}
+function next(){current=(current+1)%letters.length;showLetter()}
+function previous(){current=(current+letters.length-1)%letters.length;showLetter()}
 function speak(){
  if(!window.speechSynthesis){alert("ఆడియో ఈ బ్రౌజర్‌లో అందుబాటులో లేదు.");return}
  speechSynthesis.cancel();
@@ -213,7 +217,7 @@ function checkWriting(){
 window.addEventListener("resize",()=>{if(!document.getElementById("write").hidden)resizeCanvas()});
 
 function newQuestion(){
- answered=false;correctAnswer=Math.floor(Math.random()*12);
+ answered=false;correctAnswer=Math.floor(Math.random()*letters.length);
  document.getElementById("question").textContent=letters[correctAnswer][0];
  const choices=[correctAnswer];
  while(choices.length<4){const n=Math.floor(Math.random()*12);if(!choices.includes(n))choices.push(n)}
