@@ -30,6 +30,15 @@ h2{font-size:21px}
 #feedback{font-weight:bold;text-align:center;margin-top:12px;min-height:28px}
 #answers .letter{min-height:72px}
 .small{font-size:13px;color:#64748b;text-align:center}
+.lesson{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 15px;margin:12px 0;line-height:1.7}
+.lesson h3{margin:4px 0 8px;color:#1d4ed8}
+.entry{border:1px solid #e2e8f0;border-radius:14px;padding:13px;margin-top:12px;background:#f8fafc}
+.entry h3{margin:0 0 7px;font-size:22px;font-family:"Noto Sans Tamil",serif}
+.entry p{margin:5px 0;line-height:1.65}
+.entry button{margin-top:7px;background:#dbeafe}
+nav{flex-wrap:wrap}
+nav button{min-width:calc(25% - 8px);font-size:14px;padding:11px 7px}
+
 [hidden]{display:none!important}
 </style>
 </head>
@@ -43,6 +52,10 @@ h2{font-size:21px}
 <button class="active" onclick="showTab('learn',this)">Learn</button>
 <button onclick="showTab('write',this)">Write</button>
 <button onclick="showTab('read',this)">Read</button>
+<button onclick="showTab('sentences',this)">Sentences</button>
+<button onclick="showTab('words',this)">Words</button>
+<button onclick="showTab('grammar',this)">Grammar</button>
+<button onclick="showTab('talk',this)">Talk</button>
 </nav>
 
 <section id="learn">
@@ -95,7 +108,7 @@ h2{font-size:21px}
 </section>
 </main>
 
-<script>
+${sections}<script>
 const letters=[
 ["அ","అ"],["ஆ","ఆ"],["இ","ఇ"],["ஈ","ఈ"],
 ["உ","ఉ"],["ஊ","ఊ"],["எ","ఎ"],["ஏ","ఏ"],
@@ -105,6 +118,46 @@ const letters=[
 ["ல்","ల్"],["வ்","వ్"],["ழ்","ழ్ (ప్రత్యేక తమిళ ధ్వని)"],["ள்","ళ్"],["ற்","ఱ్"],["ன்","న్"]
 ];
 let current=0, score=0, answered=false, correctAnswer=0;
+const sentences=[
+["வணக்கம்","వణక్కమ్","నమస్కారం"],
+["எப்படி இருக்கிறீர்கள்?","ఎప్పడి ఇరుక్కిరీర్గళ్?","మీరు ఎలా ఉన్నారు?"],
+["நான் நன்றாக இருக்கிறேன்.","నాన్ నன்றాగ ఇరుక్కిరేన్.","నేను బాగున్నాను."],
+["உங்கள் பெயர் என்ன?","ఉంగళ్ పేరు ఎన్న?","మీ పేరు ఏమిటి?"],
+["என் பெயர் ரவி.","ఎన్ పేరు రవి.","నా పేరు రవి."],
+["நன்றி","నன்றி","ధన్యవాదాలు"],
+["தயவுசெய்து","దయవుసెయ్దు","దయచేసి"],
+["மன்னிக்கவும்","మన్నిక్కవుమ్","క్షమించండి"],
+["எனக்குத் தமிழ் தெரியாது.","ఎనక్కు తమిళ్ తెరియాదు.","నాకు తమిళం తెలియదు."],
+["மெதுவாகப் பேசுங்கள்.","మెదువాగ పేసుంగళ్.","నెమ్మదిగా మాట్లాడండి."],
+["இது எவ்வளவு?","ఇదు ఎవ్వళవు?","ఇది ఎంత?"],
+["எனக்கு தண்ணீர் வேண்டும்.","ఎనక్కు తண்ணీర్ వేణ్డుమ్.","నాకు నీళ్లు కావాలి."],
+["நான் வீட்டுக்குப் போகிறேன்.","నాన్ వీట్టుక్కు పోగిరేన్.","నేను ఇంటికి వెళ్తున్నాను."],
+["உங்களுக்கு உதவி வேண்டுமா?","ఉంగళుక్కు ఉదవి వేణ్డుమా?","మీకు సహాయం కావాలా?"],
+["நாளை சந்திப்போம்.","నాళై సందిప్పోమ్.","రేపు కలుద్దాం."]
+];
+const words=[
+["அம்மா","అమ్మా","అమ్మ"],["அப்பா","అప్పా","నాన్న"],["வீடு","వీడు","ఇల్లు"],["தண்ணீர்","తண்ணీర్","నీళ్లు"],["சாப்பாடு","సాప్పాడు","భోజనం"],["பால்","పాల్","పాలు"],["புத்தகம்","పుత్తగమ్","పుస్తకం"],["பள்ளி","పళ్లి","పాఠశాల"],["நண்பன்","ణண்பన్","స్నేహితుడు"],["நண்பி","ణண்பి","స్నేహితురాలు"],["காலை","కాళై","ఉదయం"],["இரவு","ఇరవు","రాత్రి"],["இன்று","ఇன்று","ఈరోజు"],["நாளை","నాళై","రేపు"],["நல்லது","నల్లదు","మంచిది"],["வாங்க","వాంగ","రండి"],["போங்கள்","పోంగళ్","వెళ్లండి"],["சரி","సరి","సరే"],["வேண்டும்","వేణ్డుమ్","కావాలి"],["வேண்டாம்","వేణ్డామ్","వద్దు"]
+];
+function makeEntry(item,kind){
+ return '<div class="entry"><h3>'+item[0]+'</h3><p><b>తెలుగు ఉచ్చారణ:</b> '+item[1]+'</p><p><b>అర్థం:</b> '+item[2]+'</p><button onclick="speakTamil('+JSON.stringify(item[0])+')">🔊 వినండి</button></div>';
+}
+function speakTamil(value){
+ if(!window.speechSynthesis){alert("ఆడియో ఈ బ్రౌజర్‌లో అందుబాటులో లేదు.");return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(value);u.lang="ta-IN";speechSynthesis.speak(u);
+}
+function renderSentences(){
+ const q=(document.getElementById("sentenceSearch")?.value||"").trim().toLowerCase();
+ document.getElementById("sentenceList").innerHTML=sentences.filter(x=>x.join(" ").toLowerCase().includes(q)).map(x=>makeEntry(x,"sentence")).join("")||"<p class='hint'>ఫలితాలు కనబడలేదు.</p>";
+}
+function renderWords(){
+ const q=(document.getElementById("wordSearch")?.value||"").trim().toLowerCase();
+ document.getElementById("wordList").innerHTML=words.filter(x=>x.join(" ").toLowerCase().includes(q)).map(x=>makeEntry(x,"word")).join("")||"<p class='hint'>ఫలితాలు కనబడలేదు.</p>";
+}
+function renderTalk(){
+ const picks=[0,1,2,3,4,5,6,7,8,9,10,11];
+ document.getElementById("talkList").innerHTML=picks.map(i=>makeEntry(sentences[i],"talk")).join("");
+}
+
 const canvas=document.getElementById("pad");
 const ctx=canvas.getContext("2d");
 let drawing=false, hasInk=false, dpr=1;
@@ -136,6 +189,9 @@ function showTab(id,btn){
  btn.classList.add("active");
  if(id==="write")setTimeout(resizeCanvas,80);
  if(id==="read" && !document.getElementById("question").textContent)newQuestion();
+ if(id==="sentences")renderSentences();
+ if(id==="words")renderWords();
+ if(id==="talk")renderTalk();
 }
 function resizeCanvas(){
  const r=canvas.getBoundingClientRect(); if(!r.width)return;
