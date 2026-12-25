@@ -220,7 +220,7 @@ function newQuestion(){
  answered=false;correctAnswer=Math.floor(Math.random()*letters.length);
  document.getElementById("question").textContent=letters[correctAnswer][0];
  const choices=[correctAnswer];
- while(choices.length<4){const n=Math.floor(Math.random()*12);if(!choices.includes(n))choices.push(n)}
+ while(choices.length<4){const n=Math.floor(Math.random()*letters.length);if(!choices.includes(n))choices.push(n)}
  choices.sort(()=>Math.random()-.5);
  document.getElementById("answers").innerHTML=choices.map(i=>
  `<button class="letter answer" onclick="checkAnswer(${i},this)">${letters[i][1]}</button>`).join("");
