@@ -69,6 +69,12 @@ nav button{min-width:calc(25% - 8px);font-size:14px;padding:11px 7px}
 </header>
 <div class="install-strip"><div><strong>📱 Tamil Learning School App</strong><p id="installHelp">మీ ఫోన్‌లో యాప్‌లా ఇన్‌స్టాల్ చేసుకోండి.</p></div><button id="installButton" class="primary" type="button">Install App</button></div>
 <main>
+<div class="panel" id="progressPanel">
+<h2>నా అభ్యాసం · My Progress</h2>
+<p class="info">ఈ ఫోన్‌లోనే మీ అభ్యాసం ఆటోమేటిక్‌గా సేవ్ అవుతుంది. ఈ బ్రౌజర్ డేటా తొలగిస్తే ప్రోగ్రెస్ కూడా తొలగవచ్చు.</p>
+<div class="lesson"><b>నేర్చుకుంటున్న అక్షరం:</b> <span id="savedLetter">அ</span><br><b>క్విజ్ స్కోర్:</b> <span id="savedScore">0</span><br><b>రాసిన అభ్యాసాలు:</b> <span id="savedWriting">0</span><br><b>చివరి అభ్యాసం:</b> <span id="savedDate">ఇంకా ప్రారంభించలేదు</span></div>
+<div class="actions"><button onclick="resetProgress()">Progress Reset</button></div>
+</div>
 <nav>
 <button class="active" onclick="showTab('learn',this)">Learn</button>
 <button onclick="showTab('write',this)">Write</button>
@@ -155,6 +161,31 @@ const letters=[
 ["ல்","ల్"],["வ்","వ్"],["ழ்","ழ్ (ప్రత్యేక తమిళ ధ్వని)"],["ள்","ళ్"],["ற்","ఱ్"],["ன்","న్"]
 ];
 let current=0, score=0, answered=false, correctAnswer=0;
+
+const PROGRESS_KEY="tls-local-progress-v1";
+function loadProgress(){
+ try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||"{}")}catch(e){return {}}
+}
+function saveProgress(patch={}){
+ try{
+  const p={...loadProgress(),...patch,lastActive:new Date().toLocaleString()};
+  localStorage.setItem(PROGRESS_KEY,JSON.stringify(p));
+  updateProgressView(p);
+ }catch(e){console.warn("Progress could not be saved on this device",e)}
+}
+function updateProgressView(p=loadProgress()){
+ const letter=document.getElementById("savedLetter");
+ if(!letter)return;
+ letter.textContent=letters[p.currentLetter??current]?.[0]||letters[current][0];
+ document.getElementById("savedScore").textContent=String(p.score??score);
+ document.getElementById("savedWriting").textContent=String(p.writingCount??0);
+ document.getElementById("savedDate").textContent=p.lastActive||"ఇంకా ప్రారంభించలేదు";
+}
+function resetProgress(){
+ if(!confirm("ఈ ఫోన్‌లో సేవ్ అయిన అభ్యాస వివరాలను తొలగించాలా?"))return;
+ localStorage.removeItem(PROGRESS_KEY);score=0;saveProgress({currentLetter:current,score:0,writingCount:0});newQuestion();
+}
+
 const sentences=[
 ["வணக்கம்","వణక్కమ్","నమస్కారం"],
 ["எப்படி இருக்கிறீர்கள்?","ఎప్పడి ఇరుక్కిరీర్గళ్?","మీరు ఎలా ఉన్నారు?"],
@@ -227,6 +258,7 @@ const ctx=canvas.getContext("2d");
 let drawing=false, hasInk=false, dpr=1;
 
 function showLetter(){
+ saveProgress({currentLetter:current,score});
  document.getElementById("symbol").textContent=letters[current][0];
  document.getElementById("letterName").textContent=letters[current][0]+" — "+letters[current][1];
  document.getElementById("pronunciation").textContent="తెలుగు ఉచ్చారణ: "+letters[current][1];
@@ -340,6 +372,7 @@ function checkWriting(){
  const pct=Math.round(100*(coverage*.65+precision*.35));
  let msg=pct>=65?"చాలా బాగుంది! అక్షరానికి బాగా దగ్గరగా ఉంది.":pct>=35?"మంచి ప్రయత్నం! మరొకసారి నెమ్మదిగా ట్రై చేయండి.":"మళ్లీ ప్రయత్నించండి. లేత అక్షరాన్ని అనుసరించండి.";
  document.getElementById("feedback").textContent=`సుమారు సరిపోలిక: ${pct}% · ${msg}`;
+ if(pct>=35){const p=loadProgress();saveProgress({writingCount:(p.writingCount||0)+1,currentLetter:current,score});}
 }
 window.addEventListener("resize",()=>{if(!document.getElementById("write").hidden)resizeCanvas()});
 
@@ -353,6 +386,7 @@ function newQuestion(){
  `<button class="letter answer" onclick="checkAnswer(${i},this)">${letters[i][1]}</button>`).join("");
  document.getElementById("result").textContent="సరైన సమాధానాన్ని ఎంచుకోండి.";
  document.getElementById("score").textContent="Score: "+score;
+ saveProgress({currentLetter:current,score});
 }
 function checkAnswer(i,btn){
  if(answered)return;answered=true;
@@ -361,6 +395,7 @@ function checkAnswer(i,btn){
  document.getElementById("score").textContent="Score: "+score;
 }
 buildAlphabet();
+updateProgressView();
 showWordStep(0,document.querySelector('#wordStepTabs button'));newQuestion();
 
 let deferredInstallPrompt=null;
