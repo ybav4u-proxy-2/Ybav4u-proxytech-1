@@ -1,11 +1,13 @@
-const CACHE_NAME = "tamil-learning-school-v3";
+const CACHE_NAME = "tamil-learning-school-v4";
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-maskable.svg",
-  "./sw.js"
+  "./sw.js",
+  "./course-data.js",
+  "./course-app.js"
 ];
 
 self.addEventListener("install", event => {
