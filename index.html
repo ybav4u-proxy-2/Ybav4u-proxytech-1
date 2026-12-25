@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="te">
 <head>
@@ -8,37 +7,37 @@
 <title>Tamil Learning School</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial,sans-serif}
+body{margin:0;background:#f1f5f9;color:#172554;font-family:Arial,"Noto Sans Telugu",sans-serif}
 header{background:#172554;color:white;padding:25px 18px;border-radius:0 0 24px 24px}
 header h1{margin:0;font-size:27px}
-header p{line-height:1.6;color:#dbeafe}
+header p{line-height:1.6;color:#dbeafe;margin-bottom:0}
 main{padding:18px;max-width:650px;margin:auto}
 nav{display:flex;gap:8px;margin-bottom:18px}
-button{border:0;border-radius:13px;padding:13px;background:#e2e8f0;color:#172554;font-size:16px;font-weight:bold}
+button{border:0;border-radius:13px;padding:13px;background:#e2e8f0;color:#172554;font-size:16px;font-weight:bold;cursor:pointer}
 nav button{flex:1}
 button.active,.primary{background:#2563eb;color:white}
 .panel{background:white;padding:20px;border-radius:20px;margin-bottom:16px;box-shadow:0 3px 14px #0000000b}
 h2{font-size:21px}
-.big{font-size:76px;text-align:center;padding:20px}
+.big{font-size:76px;text-align:center;padding:20px;font-family:"Noto Sans Tamil",serif}
 .info{text-align:center;color:#475569;line-height:1.8}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.letter{font-size:25px;background:#eff6ff;padding:15px 4px}
+.letter{font-size:27px;background:#eff6ff;padding:15px 4px;font-family:"Noto Sans Telugu",sans-serif}
 .letter.selected{background:#2563eb;color:white}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-#pad{display:block;width:100%;height:250px;border:2px dashed #93c5fd;border-radius:15px;background:#fff;touch-action:none;cursor:crosshair}
-.hint{text-align:center;color:#94a3b8;font-size:14px;margin-top:10px}
-.answer{font-size:25px;min-height:70px}
-.score{text-align:center;font-weight:bold;color:#2563eb;margin-top:15px}
+#pad{display:block;width:100%;height:270px;border:2px dashed #93c5fd;border-radius:15px;background:#fff;touch-action:none}
+.hint{text-align:center;color:#64748b;font-size:14px;line-height:1.7;margin-top:10px}
+.score{ text-align:center;font-weight:bold;color:#2563eb;margin-top:15px}
+#feedback{font-weight:bold;text-align:center;margin-top:12px;min-height:28px}
+#answers .letter{min-height:72px}
+.small{font-size:13px;color:#64748b;text-align:center}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-
 <header>
 <h1>தமிழ் கற்றல் பள்ளி</h1>
 <p>Tamil Learning School · తెలుగు ద్వారా తమిళం నేర్చుకుందాం</p>
 </header>
-
 <main>
 <nav>
 <button class="active" onclick="showTab('learn',this)">Learn</button>
@@ -68,28 +67,29 @@ h2{font-size:21px}
 <section id="write" hidden>
 <div class="panel">
 <h2>Writing Practice · రాయడం</h2>
-<p>అక్షరాన్ని చూసి బోర్డుపై వేలితో రాయండి.</p>
+<p>ముందుగా లేత అక్షరాన్ని గమనించండి. బాణం చూపిన దిశలో వేలితో రాయండి.</p>
 <div class="big" id="writeLetter">அ</div>
 <canvas id="pad"></canvas>
-<p class="hint">లేత అక్షరాన్ని అనుసరిస్తూ రాయడానికి ప్రయత్నించండి.</p>
+<p class="hint">① మొదటి గుర్తు దగ్గర ప్రారంభించండి. బాణం దిశలో అక్షరాన్ని అనుసరించండి. ఇది అభ్యాస సూచిక మాత్రమే; ప్రతి అక్షరానికి ఖచ్చితమైన సంప్రదాయ stroke-order map కాదు.</p>
 <div class="actions">
 <button onclick="clearPad()">Clear</button>
+<button onclick="checkWriting()">Check my writing</button>
 <button class="primary" onclick="nextWrite()">Next Letter →</button>
 </div>
+<div id="feedback"></div>
+<p class="small">మీ రాతను పరికరంలోనే నమూనా అక్షరంతో పోల్చి సుమారు సరిపోలిక స్కోర్ చూపిస్తుంది. ఇంటర్నెట్ లేదా AI సేవ అవసరం లేదు.</p>
 </div>
 </section>
 
 <section id="read" hidden>
 <div class="panel">
 <h2>Reading Test · చదివి గుర్తించండి</h2>
-<p>పై ఉన్న తమిళ అక్షరానికి సరైన తెలుగు ఉచ్చారణను ఎంచుకోండి.</p>
+<p>పై ఉన్న తమిళ అక్షరానికి సరైన తెలుగు అక్షరాన్ని ఎంచుకోండి.</p>
 <div class="big" id="question">அ</div>
 <div class="grid" id="answers"></div>
 <p id="result" class="info">సరైన సమాధానాన్ని ఎంచుకోండి.</p>
 <div class="score" id="score">Score: 0</div>
-<div class="actions">
-<button class="primary" onclick="newQuestion()">Next Question →</button>
-</div>
+<div class="actions"><button class="primary" onclick="newQuestion()">Next Question →</button></div>
 </div>
 </section>
 </main>
@@ -100,162 +100,136 @@ const letters=[
 ["உ","ఉ"],["ஊ","ఊ"],["எ","ఎ"],["ஏ","ఏ"],
 ["ஐ","ఐ"],["ஒ","ఒ"],["ஓ","ఓ"],["ஔ","ఔ"]
 ];
-
-let current=0;
-let score=0;
-let answered=false;
-
-function showLetter(){
-document.getElementById("symbol").textContent=letters[current][0];
-document.getElementById("letterName").textContent=letters[current][0]+" — "+letters[current][1];
-document.getElementById("pronunciation").textContent="తెలుగు ఉచ్చారణ: "+letters[current][1];
-document.getElementById("writeLetter").textContent=letters[current][0];
-document.querySelectorAll(".letter").forEach((b,i)=>{
-b.classList.toggle("selected",i===current);
-});
-drawGuide();
-}
-
-function buildAlphabet(){
-document.getElementById("alphabet").innerHTML=letters.map((l,i)=>
-`<button class="letter" onclick="selectLetter(${i})">${l[0]}</button>`).join("");
-showLetter();
-}
-
-function selectLetter(i){current=i;showLetter()}
-function next(){current=(current+1)%12;showLetter()}
-function previous(){current=(current+11)%12;showLetter()}
-
-function speak(){
-if(!window.speechSynthesis){alert("ఆడియో ఈ బ్రౌజర్‌లో అందుబాటులో లేదు.");return}
-speechSynthesis.cancel();
-let u=new SpeechSynthesisUtterance(letters[current][0]);
-u.lang="ta-IN";
-speechSynthesis.speak(u);
-}
-
-function showTab(id,btn){
-["learn","write","read"].forEach(x=>{
-document.getElementById(x).hidden=x!==id;
-});
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
-if(id==="write")setTimeout(resizeCanvas,50);
-}
-
+let current=0, score=0, answered=false, correctAnswer=0;
 const canvas=document.getElementById("pad");
 const ctx=canvas.getContext("2d");
+let drawing=false, hasInk=false, dpr=1;
 
+function showLetter(){
+ document.getElementById("symbol").textContent=letters[current][0];
+ document.getElementById("letterName").textContent=letters[current][0]+" — "+letters[current][1];
+ document.getElementById("pronunciation").textContent="తెలుగు ఉచ్చారణ: "+letters[current][1];
+ document.getElementById("writeLetter").textContent=letters[current][0];
+ document.querySelectorAll(".alphabet-letter").forEach((b,i)=>b.classList.toggle("selected",i===current));
+ drawGuide();
+}
+function buildAlphabet(){
+ document.getElementById("alphabet").innerHTML=letters.map((l,i)=>
+ `<button class="letter alphabet-letter" onclick="selectLetter(${i})">${l[0]}</button>`).join("");
+ showLetter();
+}
+function selectLetter(i){current=i;showLetter();clearPad()}
+function next(){current=(current+1)%12;showLetter()}
+function previous(){current=(current+11)%12;showLetter()}
+function speak(){
+ if(!window.speechSynthesis){alert("ఆడియో ఈ బ్రౌజర్‌లో అందుబాటులో లేదు.");return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(letters[current][0]);u.lang="ta-IN";speechSynthesis.speak(u);
+}
+function showTab(id,btn){
+ ["learn","write","read"].forEach(x=>document.getElementById(x).hidden=x!==id);
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ if(id==="write")setTimeout(resizeCanvas,80);
+ if(id==="read" && !document.getElementById("question").textContent)newQuestion();
+}
 function resizeCanvas(){
-let rect=canvas.getBoundingClientRect();
-let dpr=window.devicePixelRatio||1;
-canvas.width=rect.width*dpr;
-canvas.height=rect.height*dpr;
-ctx.setTransform(dpr,0,0,dpr,0,0);
-ctx.lineWidth=5;
-ctx.lineCap="round";
-ctx.lineJoin="round";
-ctx.strokeStyle="#2563eb";
-drawGuide();
+ const r=canvas.getBoundingClientRect(); if(!r.width)return;
+ dpr=window.devicePixelRatio||1;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=7;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#2563eb";
+ drawGuide();
 }
-
+function drawArrow(x1,y1,x2,y2){
+ ctx.save();ctx.strokeStyle="#64748b";ctx.fillStyle="#64748b";ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ const a=Math.atan2(y2-y1,x2-x1), len=10;
+ ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-len*Math.cos(a-.5),y2-len*Math.sin(a-.5));ctx.lineTo(x2-len*Math.cos(a+.5),y2-len*Math.sin(a+.5));ctx.closePath();ctx.fill();
+ ctx.restore();
+}
 function drawGuide(){
-if(!canvas.width)return;
-let w=canvas.getBoundingClientRect().width;
-let h=canvas.getBoundingClientRect().height;
-ctx.clearRect(0,0,w,h);
-ctx.save();
-ctx.fillStyle="#e2e8f0";
-ctx.font="100px Arial";
-ctx.textAlign="center";
-ctx.textBaseline="middle";
-ctx.fillText(letters[current][0],w/2,h/2);
-ctx.restore();
+ if(!canvas.width)return;
+ const w=canvas.getBoundingClientRect().width,h=canvas.getBoundingClientRect().height;
+ ctx.clearRect(0,0,w,h);
+ ctx.save();ctx.fillStyle="#d7e0ee";ctx.font='150px "Noto Sans Tamil",serif';ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.fillText(letters[current][0],w/2,h/2+3);ctx.restore();
+ // General direction cues: start marker and a directional arrow across the writing area.
+ ctx.save();ctx.fillStyle="#16a34a";ctx.beginPath();ctx.arc(w*.18,h*.25,6,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#166534";ctx.font="bold 13px Arial";ctx.fillText("START",w*.18,h*.25-13);
+ drawArrow(w*.22,h*.25,w*.40,h*.25);ctx.restore();
+ document.getElementById("feedback").textContent="";
 }
-
-let drawing=false;
-
-function getPoint(e){
-let r=canvas.getBoundingClientRect();
-return {x:e.clientX-r.left,y:e.clientY-r.top};
-}
-
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 canvas.addEventListener("pointerdown",e=>{
-e.preventDefault();
-drawing=true;
-canvas.setPointerCapture(e.pointerId);
-let p=getPoint(e);
-ctx.beginPath();
-ctx.moveTo(p.x,p.y);
+ e.preventDefault();drawing=true;hasInk=true;canvas.setPointerCapture(e.pointerId);
+ const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);
 });
-
 canvas.addEventListener("pointermove",e=>{
-if(!drawing)return;
-e.preventDefault();
-let p=getPoint(e);
-ctx.lineTo(p.x,p.y);
-ctx.stroke();
+ if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();
 });
+function stop(){drawing=false;ctx.beginPath()}
+canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);
+function clearPad(){drawGuide();hasInk=false}
+function nextWrite(){next();clearPad()}
 
-function stopDrawing(){
-drawing=false;
-ctx.beginPath();
+// Approximate local visual matching: compares the user's ink with the target glyph pixels.
+function checkWriting(){
+ if(!hasInk){document.getElementById("feedback").textContent="ముందుగా బోర్డుపై అక్షరాన్ని రాయండి.";return}
+ const w=canvas.getBoundingClientRect().width,h=canvas.getBoundingClientRect().height;
+ const user=ctx.getImageData(0,0,canvas.width,canvas.height);
+ const ref=document.createElement("canvas");ref.width=canvas.width;ref.height=canvas.height;
+ const rctx=ref.getContext("2d");rctx.setTransform(dpr,0,0,dpr,0,0);
+ rctx.fillStyle="#000";rctx.font='150px "Noto Sans Tamil",serif';rctx.textAlign="center";rctx.textBaseline="middle";
+ rctx.fillText(letters[current][0],w/2,h/2+3);
+ const target=rctx.getImageData(0,0,ref.width,ref.height);
+ const step=4, radius=Math.max(2,Math.round(9*dpr));
+ let targetCount=0,hit=0,userCount=0,near=0;
+ const W=ref.width,H=ref.height;
+ // Build a compact list of target ink pixels.
+ const pts=[];
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+  if(target.data[(y*W+x)*4+3]>40){targetCount++;pts.push([x,y]);}
+ }
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+  if(user.data[(y*W+x)*4+3]>80){
+   userCount++;let found=false;
+   for(let yy=Math.max(0,y-radius);yy<=Math.min(H-1,y+radius)&&!found;yy+=step)
+    for(let xx=Math.max(0,x-radius);xx<=Math.min(W-1,x+radius);xx+=step)
+     if(target.data[(yy*W+xx)*4+3]>40){found=true;break}
+   if(found)near++;
+  }
+ }
+ for(const [x,y] of pts){
+  let found=false;
+  for(let yy=Math.max(0,y-radius);yy<=Math.min(H-1,y+radius)&&!found;yy+=step)
+   for(let xx=Math.max(0,x-radius);xx<=Math.min(W-1,x+radius);xx+=step)
+    if(user.data[(yy*W+xx)*4+3]>80){found=true;break}
+  if(found)hit++;
+ }
+ const coverage=targetCount?hit/targetCount:0,precision=userCount?near/userCount:0;
+ const pct=Math.round(100*(coverage*.65+precision*.35));
+ let msg=pct>=65?"చాలా బాగుంది! అక్షరానికి బాగా దగ్గరగా ఉంది.":pct>=35?"మంచి ప్రయత్నం! మరొకసారి నెమ్మదిగా ట్రై చేయండి.":"మళ్లీ ప్రయత్నించండి. లేత అక్షరాన్ని అనుసరించండి.";
+ document.getElementById("feedback").textContent=`సుమారు సరిపోలిక: ${pct}% · ${msg}`;
 }
-canvas.addEventListener("pointerup",stopDrawing);
-canvas.addEventListener("pointercancel",stopDrawing);
-
-function clearPad(){drawGuide()}
-
-function nextWrite(){
-next();
-clearPad();
-}
-
-window.addEventListener("resize",()=>{
-if(!document.getElementById("write").hidden)resizeCanvas();
-});
-
-buildAlphabet();
-resizeCanvas();
+window.addEventListener("resize",()=>{if(!document.getElementById("write").hidden)resizeCanvas()});
 
 function newQuestion(){
-answered=false;
-let answer=Math.floor(Math.random()*12);
-window.correctAnswer=answer;
-document.getElementById("question").textContent=letters[answer][0];
-
-let choices=[answer];
-while(choices.length<4){
-let n=Math.floor(Math.random()*12);
-if(!choices.includes(n))choices.push(n);
+ answered=false;correctAnswer=Math.floor(Math.random()*12);
+ document.getElementById("question").textContent=letters[correctAnswer][0];
+ const choices=[correctAnswer];
+ while(choices.length<4){const n=Math.floor(Math.random()*12);if(!choices.includes(n))choices.push(n)}
+ choices.sort(()=>Math.random()-.5);
+ document.getElementById("answers").innerHTML=choices.map(i=>
+ `<button class="letter answer" onclick="checkAnswer(${i},this)">${letters[i][1]}</button>`).join("");
+ document.getElementById("result").textContent="సరైన సమాధానాన్ని ఎంచుకోండి.";
+ document.getElementById("score").textContent="Score: "+score;
 }
-choices.sort(()=>Math.random()-.5);
-
-document.getElementById("answers").innerHTML=choices.map(i=>
-`<button class="letter answer" onclick="checkAnswer(${i},this)">${letters[i][1]}</button>`
-).join("");
-
-document.getElementById("result").textContent="సరైన సమాధానాన్ని ఎంచుకోండి.";
-document.getElementById("score").textContent="Score: "+score;
-}
-
 function checkAnswer(i,btn){
-if(answered)return;
-answered=true;
-
-if(i===window.correctAnswer){
-score++;
-document.getElementById("result").textContent="చాలా బాగుంది! సరైన సమాధానం 🎉";
-btn.style.background="#bbf7d0";
-}else{
-document.getElementById("result").textContent=
-"తప్పు. సరైన సమాధానం: "+letters[window.correctAnswer][1];
-btn.style.background="#fecaca";
+ if(answered)return;answered=true;
+ if(i===correctAnswer){score++;document.getElementById("result").textContent="చాలా బాగుంది! సరైన సమాధానం 🎉";btn.style.background="#bbf7d0"}
+ else{document.getElementById("result").textContent="తప్పు. సరైన సమాధానం: "+letters[correctAnswer][1];btn.style.background="#fecaca"}
+ document.getElementById("score").textContent="Score: "+score;
 }
-document.getElementById("score").textContent="Score: "+score;
-}
-
-newQuestion();
+buildAlphabet();newQuestion();
 </script>
 </body>
 </html>
