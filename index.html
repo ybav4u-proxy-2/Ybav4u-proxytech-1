@@ -393,6 +393,7 @@ function checkAnswer(i,btn){
  if(i===correctAnswer){score++;document.getElementById("result").textContent="చాలా బాగుంది! సరైన సమాధానం 🎉";btn.style.background="#bbf7d0"}
  else{document.getElementById("result").textContent="తప్పు. సరైన సమాధానం: "+letters[correctAnswer][1];btn.style.background="#fecaca"}
  document.getElementById("score").textContent="Score: "+score;
+ saveProgress({currentLetter:current,score});
 }
 buildAlphabet();
 updateProgressView();
